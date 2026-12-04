@@ -1,0 +1,1406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Qureos Knowledge Base</title>
+<meta name="description" content="How to use every module of Qureos, from your first sign in to hiring.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b8a5f'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='17' fill='white' text-anchor='middle'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --surface-2: #f4f4f5;
+  --border: #e4e4e7;
+  --text: #18181b;
+  --text-2: #52525b;
+  --text-3: #71717a;
+  --accent: #0b8a5f;
+  --accent-ink: #ffffff;
+  --accent-soft: #e8f5ef;
+  --warn-soft: #fdf6e3;
+  --warn-border: #ecd9a3;
+  --warn-text: #7a5a10;
+  --code-bg: #f4f4f5;
+  --shadow: 0 1px 2px rgba(0,0,0,.04);
+  --radius: 8px;
+  --header-h: 56px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121212; --surface: #1a1a1a; --surface-2: #232323; --border: #2e2e2e;
+    --text: #ededed; --text-2: #b4b4b4; --text-3: #8f8f8f;
+    --accent: #3ecf8e; --accent-ink: #0b1f16; --accent-soft: #15261e;
+    --warn-soft: #2a2416; --warn-border: #5a4a22; --warn-text: #e8cf8a;
+    --code-bg: #232323; --shadow: none; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121212; --surface: #1a1a1a; --surface-2: #232323; --border: #2e2e2e;
+  --text: #ededed; --text-2: #b4b4b4; --text-3: #8f8f8f;
+  --accent: #3ecf8e; --accent-ink: #0b1f16; --accent-soft: #15261e;
+  --warn-soft: #2a2416; --warn-border: #5a4a22; --warn-text: #e8cf8a;
+  --code-bg: #232323; --shadow: none; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: calc(var(--header-h) + 16px); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.65 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+/* Header */
+.top {
+  position: sticky; top: 0; z-index: 30; height: var(--header-h);
+  background: var(--surface); border-bottom: 1px solid var(--border);
+}
+.top-inner {
+  max-width: 1240px; height: 100%; margin: 0 auto; padding: 0 16px 0 24px;
+  display: flex; align-items: center; gap: 12px;
+}
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 600; white-space: nowrap; }
+.brand-mark { width: 28px; height: 28px; border-radius: 7px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-weight: 700; font-size: 15px; }
+.brand small { color: var(--text-3); font-weight: 500; }
+.search {
+  flex: 1; max-width: 420px; margin-left: auto; height: 36px; padding: 0 6px 0 11px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text-3); font: inherit; font-size: 14px;
+  display: flex; align-items: center; gap: 8px; cursor: text; text-align: left;
+}
+.search:hover { border-color: var(--text-3); color: var(--text-2); }
+.search svg { flex: none; }
+.search-label { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.keys { display: inline-flex; gap: 4px; }
+.keys kbd, .spot-foot kbd {
+  font: 500 11px/1 Inter, system-ui, sans-serif; min-width: 20px; height: 20px; padding: 0 5px; display: inline-grid; place-items: center;
+  border-radius: 4px; border: 1px solid var(--border); background: var(--surface); color: var(--text-3);
+}
+.icon-btn {
+  height: 36px; min-width: 36px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text-2); cursor: pointer; display: inline-grid; place-items: center; font: inherit; font-size: 13px;
+}
+.icon-btn:hover { color: var(--text); background: var(--surface-2); }
+.menu-btn { display: none; }
+
+/* Layout */
+.layout { display: grid; grid-template-columns: 272px minmax(0, 1fr); max-width: 1240px; margin: 0 auto; }
+.side {
+  position: sticky; top: var(--header-h); height: calc(100vh - var(--header-h)); overflow-y: auto;
+  padding: 20px 12px 40px 16px; border-right: 1px solid var(--border);
+}
+.side h4 { margin: 18px 8px 6px; font-size: 12px; font-weight: 600; color: var(--text-3); letter-spacing: .02em; }
+.side h4:first-child { margin-top: 0; }
+.side a {
+  display: block; padding: 5px 8px; border-radius: 6px; color: var(--text-2); text-decoration: none; font-size: 14px; line-height: 1.45;
+}
+.side a:hover { background: var(--surface-2); color: var(--text); }
+.side a.active { background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+
+main { padding: 32px 48px 96px; min-width: 0; }
+.content { max-width: 760px; }
+.hero { padding-bottom: 24px; margin-bottom: 8px; border-bottom: 1px solid var(--border); }
+.hero h1 { font-size: 32px; line-height: 1.2; margin: 0 0 10px; letter-spacing: -.01em; }
+.hero p { margin: 0; color: var(--text-2); font-size: 16px; }
+.meta { margin-top: 14px; font-size: 13px; color: var(--text-3); display: flex; gap: 16px; flex-wrap: wrap; }
+
+section.module { padding-top: 40px; }
+section.module > h2 {
+  font-size: 24px; line-height: 1.3; margin: 0 0 6px; letter-spacing: -.01em;
+}
+.module-intro { color: var(--text-2); margin: 0 0 8px; }
+article { padding-top: 28px; }
+article h3 { font-size: 18px; line-height: 1.35; margin: 0 0 10px; }
+article h4 { font-size: 15px; margin: 20px 0 6px; }
+p { margin: 0 0 12px; }
+ul, ol { margin: 0 0 14px; padding-left: 22px; }
+li { margin: 4px 0; }
+li::marker { color: var(--text-3); }
+strong { font-weight: 600; }
+.ui { font-weight: 600; color: var(--text); }
+code, kbd { font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; border: 1px solid var(--border); }
+
+figure { margin: 16px 0 20px; }
+figure button { all: unset; display: block; cursor: zoom-in; border-radius: var(--radius); }
+figure img {
+  display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--border);
+  background: var(--surface); box-shadow: var(--shadow);
+}
+figcaption { margin-top: 8px; font-size: 13px; color: var(--text-3); }
+
+.note {
+  margin: 16px 0; padding: 12px 14px; border-radius: var(--radius); border: 1px solid var(--border);
+  background: var(--surface); font-size: 14px;
+}
+.note b { display: block; font-size: 12px; font-weight: 600; color: var(--text-3); margin-bottom: 2px; letter-spacing: .02em; }
+.note.tip { background: var(--accent-soft); border-color: transparent; }
+.note.tip b { color: var(--accent); }
+.note.warn { background: var(--warn-soft); border-color: var(--warn-border); color: var(--warn-text); }
+.note.warn b { color: var(--warn-text); }
+.note p:last-child { margin: 0; }
+
+.table-wrap { overflow-x: auto; margin: 14px 0 20px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-weight: 600; color: var(--text-2); background: var(--surface-2); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+td .sub { display: block; font-size: 13px; color: var(--text-3); }
+.scrim { display: none; }
+
+.flow { counter-reset: s; list-style: none; padding: 0; display: grid; gap: 8px; }
+.flow li { counter-increment: s; display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; margin: 0; }
+.flow li::before {
+  content: counter(s); width: 24px; height: 24px; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--border);
+  display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--text-2); margin-top: 1px;
+}
+
+.mark { background: #fff2a8; color: #18181b; border-radius: 2px; }
+.back-top { position: fixed; right: 20px; bottom: 20px; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 20; }
+.back-top.show { opacity: 1; pointer-events: auto; }
+
+/* Search box (spotlight) */
+dialog.spot {
+  width: min(640px, calc(100vw - 32px)); max-width: none; margin: 10vh auto 0; padding: 0; border: 1px solid var(--border);
+  border-radius: 12px; background: var(--surface); color: var(--text); box-shadow: 0 16px 48px rgba(0,0,0,.18); overflow: hidden;
+}
+dialog.spot::backdrop { background: rgba(0,0,0,.4); }
+.spot-field { position: relative; display: flex; align-items: center; border-bottom: 1px solid var(--border); }
+.spot-field > svg { position: absolute; left: 16px; color: var(--text-3); pointer-events: none; }
+.spot-field input, .spot-ghost {
+  width: 100%; height: 52px; padding: 0 16px 0 44px; font: inherit; font-size: 16px; letter-spacing: normal; border: 0; margin: 0;
+}
+.spot-field input { position: relative; z-index: 1; background: transparent; color: var(--text); outline: none; }
+.spot-field input::placeholder { color: var(--text-3); }
+.spot-field input::-webkit-search-cancel-button { display: none; }
+.spot-ghost {
+  position: absolute; inset: 0; display: flex; align-items: center; white-space: pre; overflow: hidden;
+  color: var(--text-3); pointer-events: none;
+}
+.spot-ghost .typed { color: transparent; }
+.spot-tab { margin-left: 8px; font-size: 11px; padding: 1px 5px; border: 1px solid var(--border); border-radius: 4px; }
+.spot-note { padding: 10px 16px 0; font-size: 13px; color: var(--text-3); }
+.spot-note:empty { display: none; }
+.spot-note b { color: var(--text); font-weight: 600; }
+.spot-list { list-style: none; margin: 0; padding: 8px; max-height: min(56vh, 460px); overflow-y: auto; overscroll-behavior: contain; }
+.spot-list .grp { padding: 8px 8px 4px; margin: 0; font-size: 12px; font-weight: 600; color: var(--text-3); }
+.hit {
+  display: grid; grid-template-columns: 20px minmax(0, 1fr) 20px; gap: 12px; align-items: start;
+  padding: 8px 10px; margin: 0; border-radius: 8px; cursor: pointer;
+}
+.hit[aria-selected="true"] { background: var(--surface-2); }
+.hit-icon { color: var(--text-3); margin-top: 2px; display: grid; place-items: center; }
+.hit-title { font-size: 14px; font-weight: 500; line-height: 1.45; color: var(--text); }
+.hit-crumb { font-size: 12px; line-height: 1.5; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hit-crumb .sep { margin: 0 4px; }
+.hit-snip {
+  font-size: 13px; line-height: 1.5; color: var(--text-2); margin-top: 2px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.hit mark { background: none; color: var(--accent); font-weight: 600; }
+.hit-go { color: var(--text-3); margin-top: 2px; visibility: hidden; }
+.hit[aria-selected="true"] .hit-go { visibility: visible; }
+.spot-empty { padding: 20px 16px 24px; text-align: center; font-size: 14px; color: var(--text-2); }
+.spot-empty p { margin: 0 0 4px; }
+.spot-empty .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
+.chip {
+  height: 28px; padding: 0 10px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface);
+  color: var(--text-2); font: inherit; font-size: 13px; cursor: pointer;
+}
+.chip:hover { background: var(--surface-2); color: var(--text); }
+.spot-foot {
+  display: flex; align-items: center; gap: 16px; padding: 8px 16px; border-top: 1px solid var(--border);
+  font-size: 12px; color: var(--text-3);
+}
+.spot-foot span { display: inline-flex; align-items: center; gap: 6px; }
+.spot-foot .end { margin-left: auto; }
+.flash { animation: flash 1.8s ease-out; border-radius: 4px; }
+.flash:focus { outline: none; }
+@keyframes flash {
+  0%, 45% { background: var(--accent-soft); box-shadow: 0 0 0 6px var(--accent-soft); }
+  100% { background: transparent; box-shadow: 0 0 0 6px transparent; }
+}
+
+dialog.zoom { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 94vh; }
+dialog.zoom::backdrop { background: rgba(0,0,0,.72); }
+dialog.zoom img { display: block; max-width: 96vw; max-height: 88vh; border-radius: 8px; }
+dialog.zoom p { color: #eee; font-size: 13px; text-align: center; margin: 8px 0 0; }
+dialog.zoom button { position: absolute; top: 8px; right: 8px; }
+
+footer.end { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-3); }
+
+@media (max-width: 960px) {
+  .layout { grid-template-columns: 1fr; }
+  .side {
+    position: fixed; top: var(--header-h); left: 0; bottom: 0; width: 300px; max-width: 86vw; height: auto; z-index: 25;
+    background: var(--surface); transform: translateX(-102%); transition: transform .2s; box-shadow: 0 8px 24px rgba(0,0,0,.12);
+  }
+  body.nav-open .side { transform: none; }
+  body.nav-open { overflow: hidden; }
+  body.nav-open .scrim { display: block; position: fixed; inset: var(--header-h) 0 0 0; background: rgba(0,0,0,.4); z-index: 24; }
+  th { white-space: normal; }
+  .menu-btn { display: inline-grid; }
+  .top-inner { padding: 0 16px; }
+  main { padding: 24px 16px 80px; }
+  .brand small { display: none; }
+  .search { max-width: none; }
+  dialog.spot { margin-top: 16px; }
+  .spot-list { max-height: calc(100dvh - 200px); }
+}
+@media (max-width: 520px) {
+  .hero h1 { font-size: 26px; }
+  .brand-text { display: none; }
+  table { font-size: 13px; }
+  th, td { padding: 8px; }
+  td .sub { font-size: 12px; }
+  .keys { display: none; }
+}
+@media (hover: none) { .spot-foot, .spot-tab { display: none; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+@media print { .top, .side, .back-top { display: none; } .layout { display: block; } main { padding: 0; } }
+</style>
+</head>
+<body>
+<a href="#content" class="icon-btn" style="position:absolute;left:-999px" onfocus="this.style.left='8px'" onblur="this.style.left='-999px'">Skip to content</a>
+<header class="top"><div class="top-inner">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false" aria-controls="side">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <a class="brand" href="#introduction"><span class="brand-mark" aria-hidden="true">Q</span><span class="brand-text">Qureos <small>Knowledge Base</small></span></a>
+  <button type="button" class="search" id="searchBtn" aria-haspopup="dialog" aria-controls="spot">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <span class="search-label">Search the guide</span>
+    <span class="keys" aria-hidden="true"><kbd class="kbd-mod">Ctrl</kbd><kbd>K</kbd></span>
+  </button>
+  <button class="icon-btn" id="themeBtn" aria-label="Switch colour theme" title="Switch colour theme">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  </button>
+</div></header>
+
+<div class="layout">
+<nav class="side" id="side" aria-label="Guide sections">
+  <h4>Getting started</h4>
+  <a href="#introduction">Introduction</a>
+  <a href="#sign-in">Create an account and sign in</a>
+  <a href="#navigation">Find your way around</a>
+  <a href="#credits-plans">Credits and plans</a>
+  <h4>Sourcing</h4>
+  <a href="#sourcing-start">Start a search</a>
+  <a href="#sourcing-shortlist">Read the shortlist</a>
+  <a href="#sourcing-profile">Candidate profile and contacts</a>
+  <a href="#sourcing-actions">Add candidates to your work</a>
+  <h4>Jobs</h4>
+  <a href="#jobs-list">Jobs list and job statuses</a>
+  <a href="#jobs-create">Create a job</a>
+  <a href="#jobs-publish">Publish and edit a job</a>
+  <a href="#jobs-page">The job page</a>
+  <a href="#jobs-stages">Stages and candidate statuses</a>
+  <a href="#jobs-candidate">Work with a candidate</a>
+  <a href="#jobs-screening">AI screening</a>
+  <a href="#jobs-interview">Send an AI interview</a>
+  <a href="#jobs-more">Upload, filter, promote and share</a>
+  <h4>Organise</h4>
+  <a href="#workspaces">Workspaces</a>
+  <a href="#talent-pool">Talent Pool</a>
+  <h4>Engage</h4>
+  <a href="#campaigns">Campaigns</a>
+  <a href="#campaign-editor">Write a campaign sequence</a>
+  <a href="#ai-interview">AI Interview</a>
+  <a href="#ai-interview-results">Interview results and reports</a>
+  <h4>Settings</h4>
+  <a href="#configuration">Configuration</a>
+  <a href="#company-profile">Company profile</a>
+  <a href="#candidate-statuses">Candidate statuses</a>
+  <a href="#integrations">Integrations</a>
+  <a href="#career-page">Career page</a>
+  <a href="#account">Profile, plans and credits</a>
+  <h4>Reference</h4>
+  <a href="#glossary">Status glossary</a>
+  <a href="#faq">Questions and fixes</a>
+  <a href="#help">Get help</a>
+</nav>
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<main id="content" tabindex="-1">
+<div class="content">
+
+<div class="hero">
+  <h1>Qureos Knowledge Base</h1>
+  <p>How to use every part of Qureos, from your first sign in to your next hire. Each module has its own section with the steps, the rules and a screenshot of the real screen.</p>
+  <div class="meta"><span id="readTime">Reading time</span><span>Updated December 2026</span><span>Covers the employer app at app.qureos.com</span></div>
+</div>
+
+<!-- ================= GETTING STARTED ================= -->
+<section class="module" id="getting-started" aria-labelledby="h-gs">
+<h2 id="h-gs">Getting started</h2>
+
+<article id="introduction">
+<h3>Introduction</h3>
+<p>Qureos is an AI recruiting platform for employers. It finds candidates on the web and in the Qureos talent pool, screens them against your criteria, interviews them with an AI interviewer, and keeps every job's pipeline in one place.</p>
+<p>The app is organised into these modules, all reachable from the left sidebar:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Module</th><th>What you do there</th></tr></thead>
+<tbody>
+<tr><td class="ui">Dashboard</td><td>See your active workspace, company and role at a glance.</td></tr>
+<tr><td class="ui">Sourcing</td><td>Describe a role in plain words and let the AI agent find and rank real candidates.</td></tr>
+<tr><td class="ui">Jobs</td><td>Create jobs, publish them, and move applicants through the pipeline with AI screening and interviews.</td></tr>
+<tr><td class="ui">Workspace</td><td>Split your jobs and searches into separate spaces, for example by team or client.</td></tr>
+<tr><td class="ui">Talent Pool</td><td>Keep sourced and uploaded candidates in named lists you can reuse.</td></tr>
+<tr><td class="ui">Campaign</td><td>Send automated email sequences to candidates from your own inbox.</td></tr>
+<tr><td class="ui">AI Interview</td><td>Build AI-led interviews, invite candidates, and read the scored reports.</td></tr>
+<tr><td class="ui">Configuration</td><td>Set up your company profile, candidate statuses, integrations and career page.</td></tr>
+</tbody></table></div>
+<p>A typical first week looks like this:</p>
+<ol class="flow">
+<li><span>Complete your <a href="#company-profile">company profile</a> and <a href="#integrations">connect your inbox</a> (Gmail or Outlook).</span></li>
+<li><span><a href="#jobs-create">Create a job</a> and publish it.</span></li>
+<li><span><a href="#sourcing-start">Source candidates</a> with AI and add the best ones to the job.</span></li>
+<li><span>Turn on <a href="#jobs-screening">AI screening</a> so every applicant is scored automatically.</span></li>
+<li><span>Send <a href="#jobs-interview">AI interviews</a> to the strongest candidates and read their reports.</span></li>
+<li><span>Move your final candidates to <span class="ui">Pending Offer</span> and <span class="ui">Hired</span>.</span></li>
+</ol>
+</article>
+
+<article id="sign-in">
+<h3>Create an account and sign in</h3>
+<p>Go to <a href="https://app.qureos.com/signin">app.qureos.com/signin</a> and choose <span class="ui">I'm an Employer</span>. The same page is used to create an account and to sign in. There are three ways in:</p>
+<ul>
+<li><span class="ui">Continue with Google</span> or <span class="ui">Continue with Microsoft</span>, using your work account.</li>
+<li><span class="ui">Work email</span>: type your work email and select <span class="ui">Start</span>. Qureos emails you a magic link, a one-time sign-in link, so there is no password to remember. Open the email and click the link.</li>
+</ul>
+<p>When you use your work email, Qureos reads your company's careers page from the email domain and brings your open roles in, so your account starts with your jobs already there.</p>
+<div class="note warn"><b>Use a work email</b><p>Personal addresses such as Gmail or Outlook.com are not accepted, because Qureos uses your domain to find your company. If you sign in with a personal Google account you will see "That's a personal account. Sign in with your work one so we can find your company."</p></div>
+<h4>Your free trial</h4>
+<p>Every new company account starts with <strong>14 days of the Solo plan and 200 credits</strong>. No card is needed. When the trial ends the account moves to the Free plan, and nothing you created is deleted. See <a href="#credits-plans">Credits and plans</a> for what each plan includes.</p>
+<h4>If the link does not arrive or has expired</h4>
+<ul>
+<li>Sign-in links last a few minutes and work once. If you open an old one, you will see "That link no longer works". Select <span class="ui">Send a new link</span>.</li>
+<li>On the "Check your inbox" screen, use <span class="ui">Resend link</span> once the short countdown ends, or <span class="ui">Change email</span> if you typed it wrong.</li>
+<li>Check your spam or junk folder before resending.</li>
+</ul>
+</article>
+
+<article id="navigation">
+<h3>Find your way around</h3>
+<p>After you sign in you land on the <span class="ui">Dashboard</span>. It shows the active workspace, your company, your role and your account status, with a card that links to your company profile.</p>
+<figure><button type="button" aria-label="Enlarge screenshot"><img src="img/dashboard.jpg" alt="Dashboard with the sidebar expanded, showing Company, Your role and Account tiles" loading="lazy" width="1440" height="723"></button><figcaption>The Dashboard with the sidebar expanded.</figcaption></figure>
+<h4>The sidebar</h4>
+<ul>
+<li><strong>Workspace switcher</strong> at the top. Select it to move between workspaces. Jobs and sourcing searches belong to the active workspace.</li>
+<li><strong>Dashboard, Sourcing, Jobs</strong>. Sourcing expands to show <span class="ui">New sourcing</span>, your recent <span class="ui">Searches</span> and <span class="ui">See all</span>.</li>
+<li><strong>Workspace, Talent Pool, Campaign, AI Interview</strong>.</li>
+<li><strong>Language switch</strong> between العربية (Arabic) and English. Arabic switches the whole app to right-to-left.</li>
+<li><strong>Configuration, Talk to Sales, Knowledge Base</strong> at the bottom.</li>
+</ul>
+<p>Use the panel icon next to the breadcrumbs to collapse the sidebar to icons and give your work more room.</p>
+<h4>The top bar</h4>
+<ul>
+<li><strong>Breadcrumbs</strong> show where you are. Click any part to go back up.</li>
+<li><strong>Credits</strong> shows your balance. Click it to open the <a href="#account">Credits page</a>.</li>
+<li><strong>Help</strong> (the question mark) opens this knowledge base.</li>
+<li><strong>Your name</strong> opens the account menu: <span class="ui">Profile</span>, <span class="ui">Plans &amp; billing</span>, <span class="ui">Privacy Policy</span>, <span class="ui">Terms &amp; Conditions</span>, <span class="ui">Appearance</span> (System, Light or Dark) and <span class="ui">Sign out</span>.</li>
+</ul>
+<figure><button type="button" aria-label="Enlarge screenshot"><img src="img/user-menu.jpg" alt="Account menu open from the top bar with Profile, Plans and billing, Appearance and Sign out" loading="lazy" width="1440" height="723"></button><figcaption>The account menu, opened from your name in the top bar.</figcaption></figure>
+</article>
+
+<article id="credits-plans">
+<h3>Credits and plans</h3>
+<p>Some actions in Qureos use credits. Your balance is always visible in the top bar. These are the standard rates:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Action</th><th>Credits</th></tr></thead>
+<tbody>
+<tr><td>Run an AI sourcing search</td><td class="num">2.5 per search</td></tr>
+<tr><td>Reveal a candidate's email</td><td class="num">0.5</td></tr>
+<tr><td>Reveal a candidate's phone number</td><td class="num">1</td></tr>
+<tr><td>AI screening</td><td class="num">0.5 per candidate</td></tr>
+<tr><td>AI interview by link</td><td class="num">0.3 per minute</td></tr>
+<tr><td>AI interview by phone call</td><td class="num">0.45 per minute</td></tr>
+<tr><td>Email outreach and campaigns</td><td class="num">Free</td></tr>
+</tbody></table></div>
+<div class="note"><b>Your exact rates</b><p>Rates can differ by agreement. Open the <a href="#account">Credits page</a> and hover the info icon next to each module to see the rate on your account.</p></div>
+<h4>Plans</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Plan</th><th>Price</th><th>Credits</th><th>Live roles</th><th>Seats</th></tr></thead>
+<tbody>
+<tr><td class="ui">Free</td><td>$0</td><td>25, once</td><td>1</td><td>1</td></tr>
+<tr><td class="ui">Solo</td><td>$119 a month<span class="sub">$99 a month billed yearly</span></td><td>200 a month</td><td>5</td><td>1</td></tr>
+<tr><td class="ui">Team</td><td>$299 a month<span class="sub">$249 a month billed yearly</span></td><td>500 a month</td><td>Unlimited</td><td>Unlimited</td></tr>
+<tr><td class="ui">Enterprise</td><td>Custom<span class="sub">Invoiced yearly</span></td><td>Custom</td><td>Unlimited</td><td>Unlimited</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>Free</strong> keeps one role live, shows up to 20 applicants per role, and includes candidate search, email reveals, AI interviews by link and CV screening.</li>
+<li><strong>Solo</strong> adds phone number reveals, job board advertising, posting to your LinkedIn page, automatic screening of inbound applicants and credit top ups.</li>
+<li><strong>Team</strong> adds roles and permissions, hiring manager feedback, usage analytics and sending candidates to your ATS.</li>
+<li><strong>Enterprise</strong> adds single sign on (SAML), an audit log, a custom data processing agreement, and custom integrations and API access.</li>
+</ul>
+<p>On paid plans you can buy extra credits from <span class="ui">Plans &amp; billing</span> in packs of 50 ($50), 100 ($100) or 250 ($250). You can cancel at any time. Payments are not refunded, and the plan stays active until the end of the period you paid for.</p>
+</article>
+</section>
+
+<!-- ================= SOURCING ================= -->
+<section class="module" id="sourcing" aria-labelledby="h-src">
+<h2 id="h-src">Sourcing</h2>
+<p class="module-intro">Sourcing is an AI agent, called Iris, that finds candidates for you. You describe the role, it asks a few questions, then searches the web and the Qureos pool and returns a ranked shortlist.</p>
+
+<article id="sourcing-start">
+<h3>Start a search</h3>
+<ol class="flow">
+<li><span>In the sidebar, open <span class="ui">Sourcing</span> and select <span class="ui">New sourcing</span>.</span></li>
+<li><span>Under "Who do you need on the team?", describe the role in your own words. For example: "Senior backend engineer in Riyadh, 5+ years with Node.js and AWS". You can also pick one of your open jobs under <span class="ui">Or start from one of your open roles</span>.</span></li>
+<li><span>Answer the agent's questions. It asks about the things that change the search most, such as seniority, industry background or location. Short answers like "Both" or "Either works" are fine.</span></li>
+<li><span>The agent sums up the <span class="ui">Ideal candidate</span> and starts searching. This usually takes a minute or two, and you can leave the page and come back.</span></li>
+</ol>
+<figure><button type="button" aria-label="Enlarge screenshot"><img src="img/sourcing-new.jpg" alt="New sourcing screen with the prompt box and open roles" loading="lazy" width="1440" height="723"></button><figcaption>A new search. Each search costs 2.5 credits.</figcaption></figure>
+<figure><button type="button" aria-label="Enlarge screenshot"><img src="img/sourcing-chat.jpg" alt="The Ask Iris panel asking follow-up questions about the role" loading="lazy" width="1440" height="723"></button><figcaption>The agent asks a few questions before it searches.</figcaption></figure>
+<div class="note tip"><b>Tip</b><p>Put the one thing the person must have in your first message. The agent ranks on that first, and you avoid an extra round of questions.</p></div>
+<p>Every search is saved automatically under <span class="ui">Searches</span> in the sidebar. Select <span class="ui">See all</span> to find older ones.</p>
+</article>
+
+<article id="sourcing-shortlist">
+<h3>Read the shortlist</h3>
+<p>When the search finishes, the agent says how many people it ranked and which criteria it used. The top pick is labelled <span class="ui">Look first</span>. The results appear in a table next to the chat.</p>
+<figure><button type="button" aria-label="Enlarge screenshot"><img src="img/sourcing-results.jpg" alt="Ranked shortlist table with criterion columns scored by dots and the agent summary on the right" loading="lazy" width="1440" height="723"></button><figcaption>A ranked shortlist. Surnames stay hidden until you reveal contact details.</figcaption></figure>
+<ul>
+<li><strong>One column per criterion.</strong> Three dots means a strong match, two dots means good, and no dots means the agent found no evidence.</li>
+<li><strong>Profiles</strong> links to the candidate's LinkedIn or web profile. A Q icon means the person is in the Qureos talent pool.</li>
+<li><strong>In pipeline</strong> next to a name means the candidate is already in one of your jobs.</li>
+<li>The tabs at the top count <span class="ui">people</span>, <span class="ui">starred</span> and <span class="ui">in outreach</span>. Use <span class="ui">Search people</span> to filter by name.</li>
+</ul>
+<h4>Change the search</h4>
+<p>Type in the chat box to change the search, or use the suggestions <span class="ui">Change a criterion</span> and <span class="ui">Add a criterion</span>. You can also click the pencil on a criterion column header. Tell the agent to drop, add or reorder criteria and it ranks again.</p>
+<h4>Views and insights</h4>
+<p>The icons above the table switch between <span class="ui">Table view</span> and <span class="ui">Card view</span>, and open <span class="ui">Search plan</span>, <span class="ui">Search insights</span> and <span class="ui">Columns</span>.</p>
+<ul>
+<li><strong>Search plan</strong> shows what the agent did: how many profiles it found, how many places it searched and how many queries it sent.</li>
+<li><strong>Search insights</strong> shows the funnel from profiles found to qualified, the results by source and the candidates by location.</li>
+</ul>
+<figure><button type="button" aria-label="Enlarge screenshot"><img src="img/sourcing-insights.jpg" alt="Search insights panel with found, reviewed, scored and qualified counts" loading="lazy" width="1440" height="723"></button><figcaption>Search insights for one search.</figcaption></figure>
+<p>The Ask Iris panel can float, or dock to the left, bottom or right, using the icons in its header.</p>
+</article>
+
+<article id="sourcing-profile">
+<h3>Candidate profile and contacts</h3>
+<p>Click a candidate's name to open their profile on the right. Use the arrows at the top to move to the previous or next candidate without closing it.</p>
+<figure><button type="button" aria-label="Enlarge screenshot"><img src="img/candidate-drawer.jpg" alt="Candidate profile panel with contact reveal buttons, Why this candidate and Match breakdown" loading="lazy" width="1440" height="723"></button><figcaption>The candidate profile with reveal options and the match breakdown.</figcaption></figure>
+<ul>
+<li><strong>Fit badge</strong> such as <span class="ui">Strong fit</span>, with links to the candidate's profiles.</li>
+<li><strong>Contact information.</strong> Select <span class="ui">Reveal email</span> (0.5 credits) or <span class="ui">Reveal phone</span> (1 credit). If you already have the details, use <span class="ui">Add email manually</span> or <span class="ui">Add phone manually</span> at no cost.</li>
+<li><strong>Why this candidate</strong> is the agent's short reason for ranking the person.</li>
+<li><strong>Match breakdown</strong> scores role relevance, experience fit, location fit, and skills and industry, each with a one-line reason.</li>
+</ul>
+<p>The icons down the side of the panel switch between <span class="ui">Profile</span>, <span class="ui">Resume</span>, <span class="ui">Outreach</span> and <span class="ui">Notes</span>. Notes are shared with your team and can be up to 2,000 characters. The clock icon at the top opens the candidate's <span class="ui">History</span>, which lists every step the agent took for them.</p>
+<div class="note"><b>Outreach needs an email</b><p>The Outreach tab stays empty until you reveal or add the candidate's email.</p></div>
+</article>
+
+<article id="sourcing-actions">
+<h3>Add candidates to your work</h3>
+<p>From a profile, select <span class="ui">Add to</span> and choose where the candidate goes:</p>
+<ul>
+<li><span class="ui">Job</span>: the candidate lands in the job's <span class="ui">Leads</span> stage.</li>
+<li><span class="ui">Campaign</span>: the candidate is enrolled in the campaign's email sequence.</li>
+<li><span class="ui">AI interview</span>: the candidate is invited to complete the interview.</li>
+<li><span class="ui">Talent pool</span>: the candidate is saved to a pool for later.</li>
+</ul>
+<figure><button type="button" aria-label="Enlarge screenshot"><img src="img/candidate-add-to.jpg" alt="Add to menu with Job, Campaign, AI interview and Talent pool" loading="lazy" width="1440" height="723"></button><figcaption>The Add to menu on a candidate profile.</figcaption></figure>
+<p>To act on several people at once, tick their checkboxes. A bar appears at the bottom with <span class="ui">Add to</span>, <span class="ui">Outreach</span> and <span class="ui">Shortlist</span>. Use the star next to a name to keep favourites together under <span class="ui">starred</span>.</p>
+<figure><button type="button" aria-label="Enlarge screenshot"><img src="img/sourcing-bulk.jpg" alt="Two candidates selected with the bulk action bar at the bottom" loading="lazy" width="1440" height="723"></button><figcaption>Bulk actions after selecting candidates.</figcaption></figure>
+<div class="note tip"><b>Tip</b><p>When a search is linked to a job, the agent offers <span class="ui">Promote job for free</span>. That advertises the job on more than 20 job boards so applicants come to you as well.</p></div>
+</article>
+</section>
+
+<!-- ================= JOBS ================= -->
+<section class="module" id="jobs" aria-labelledby="h-jobs">
+<h2 id="h-jobs">Jobs</h2>
+<p class="module-intro">Jobs is where you create roles, publish them and move candidates from first contact to hire. Every job belongs to the active workspace.</p>
+
+<article id="jobs-list">
+<h3>Jobs list and job statuses</h3>
+<p>Open <span class="ui">Jobs</span> in the sidebar. The cards at the top count candidates by stage across all your jobs. Click a card to filter the list by that stage, and click it again to clear the filter.</p>
+<figure><button type="button" aria-label="Enlarge screenshot"><img src="img/jobs-list.jpg" alt="Jobs list with stage cards and columns for status, stages, location, created on and recruiter" loading="lazy" width="1440" height="723"></button><figcaption>The jobs list.</figcaption></figure>
+<p>Each row shows the job's <span class="ui">Status</span>, a count per stage, the <span class="ui">Location</span>, when it was created and the <span class="ui">Recruiter</span>. Labels under the title tell you if the job is <span class="ui">Confidential</span> or has an <span class="ui">AI Interview</span>. Use the search icon on the Name column, and the filters on Status and Stages, to narrow the list.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Status</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td class="ui">Draft</td><td>Saved but not submitted. Only you can see it.</td></tr>
+<tr><td class="ui">Pending</td><td>Submitted and in review. Usually live within 24 hours.</td></tr>
+<tr><td class="ui">Active</td><td>Live and accepting candidates.</td></tr>
+<tr><td class="ui">Closed</td><td>No longer accepting candidates. It can only be archived from here.</td></tr>
+<tr><td class="ui">Archived</td><td>Removed from the list. Archiving cannot be undone.</td></tr>
+</tbody></table></div>
+<p>The menu at the end of each row (three dots) has <span class="ui">Edit Job</span>, <span class="ui">Promote Job</span>, <span class="ui">Duplicate</span> and <span class="ui">Archive Job</span>. Duplicate creates a new draft copy, which is the quickest way to open a similar role.</p>
+<figure><button type="button" aria-label="Enlarge screenshot"><img src="img/jobs-row-menu.jpg" alt="Row menu on a job with Edit Job, Promote Job, Duplicate and Archive Job" loading="lazy" width="864" height="434"></button><figcaption>Row actions on a job.</figcaption></figure>
+</article>
+
+<article id="jobs-create">
+<h3>Create a job</h3>
+<p>Select <span class="ui">Create job</span> at the top right of the jobs list. The form has five steps. Use <span class="ui">Save &amp; continue</span> to move forward. A tick appears on each step you complete, and you can click any completed step to go back. <span class="ui">Save draft</span> keeps your work and returns you to the list.</p>
+
+<h4>Step 1: Job details</h4>
+<ul>
+<li><strong>Job title</strong>, up to 128 characters.</li>
+<li><strong>Location</strong>, with switches for <span class="ui">Relocation required</span>, <span class="ui">Remote job</span> and <span class="ui">Hybrid</span>. A remote job cannot also require relocation.</li>
+<li><strong>Sourcing location</strong>: one or more cities or countries where Qureos should look for candidates.</li>
+<li><strong>Employment type</strong>, such as Full time, Part time or Contract.</li>
+<li><strong>Salary range</strong> (optional): minimum, maximum, currency and frequency. Tick <span class="ui">Do not show the salary range in the job description</span> to keep it private.</li>
+<li><strong>Job visibility</strong>: <span class="ui">Public</span> shows the job to all candidates on Qureos. <span class="ui">Private</span> shows it only to candidates you shortlist or invite.</li>
+<li><strong>Confidential job</strong> hides your company name, logo and other company information.</li>
+</ul>
+<figure><button type="button" aria-label="Enlarge screenshot"><img src="img/job-create-step1.jpg" alt="Create job step 1 with job title, location, sourcing location, employment type and salary" loading="lazy" width="1440" height="723"></button><figcaption>Step 1, Job details.</figcaption></figure>
+
+<h4>Step 2: Job description</h4>
+<p>Write the description in the editor, which supports bold, italic, lists and links. Select <span class="ui">Generate description</span> to have AI write it from your title and company. The description needs at least 30 characters and can be up to 15,000.</p>
+<figure><button type="button" aria-label="Enlarge screenshot"><img src="img/job-create-step2.jpg" alt="Step 2 with the job description editor" loading="lazy" width="1440" height="723"></button><figcaption>Step 2, Job description.</figcaption></figure>
+
+<h4>Step 3: Additional requirement</h4>
+<ul>
+<li><strong>Skills &amp; Qualifications</strong>: add skills with <span class="ui">Add New</span>, or pick from <span class="ui">Suggested Skills</span>, which AI generates for the role. Mark the essential ones as must have.</li>
+<li><strong>Additional Requirements</strong>: Companies, Degree Major, Education Degree, Industry, Languages, Nationality, Years of Experience and Other. All are optional, but each one you add improves sourcing and screening.</li>
+<li><strong>Benefits and Perks</strong>: Commission/Bonus and Stock/Equity.</li>
+</ul>
+<figure><button type="button" aria-label="Enlarge screenshot"><img src="img/job-create-step3.jpg" alt="Step 3 with skills, additional requirements and benefits" loading="lazy" width="1440" height="723"></button><figcaption>Step 3, Additional requirement.</figcaption></figure>
+
+<h4>Step 4: Application form</h4>
+<p>Candidates always provide their resume, full name, phone number and location. You can also <span class="ui">Ask for gender</span> and <span class="ui">Ask for nationality</span>. These are optional for the candidate and need your company's data consent, shown on the same card.</p>
+<p>Under <span class="ui">Create Screening Questions</span>, select <span class="ui">Add Question</span> to add up to 10 questions. Answer types include free text, multiple choice, checkboxes, number, date, email and file upload. For most types you also set the ideal answer, which AI screening uses.</p>
+<figure><button type="button" aria-label="Enlarge screenshot"><img src="img/job-create-step4.jpg" alt="Step 4 with required candidate information, optional gender and nationality, and screening questions" loading="lazy" width="1440" height="723"></button><figcaption>Step 4, Application form.</figcaption></figure>
+
+<h4>Step 5: Notification</h4>
+<p>Choose the emails candidates receive:</p>
+<ul>
+<li><strong>Job Application Confirmation Email</strong>, sent after a candidate applies.</li>
+<li><strong>Auto-Reject Email</strong>, sent when you reject a candidate.</li>
+</ul>
+<p>Both come from <a href="#campaigns">Campaigns</a> of the matching type. These emails are sent from your own mailbox, so connect Gmail or Microsoft Outlook here if you have not already.</p>
+<figure><button type="button" aria-label="Enlarge screenshot"><img src="img/job-create-step5.jpg" alt="Step 5 with inbox connection and confirmation and rejection email pickers" loading="lazy" width="1440" height="723"></button><figcaption>Step 5, Notification.</figcaption></figure>
+</article>
+
+<article id="jobs-publish">
+<h3>Publish and edit a job</h3>
+<p>On step 5, select <span class="ui">Publish job</span>. Qureos may ask you to finish your company profile (logo and description) first. You can skip that. The job then moves to <span class="ui">Pending</span> while it is reviewed, and is usually live within 24 hours.</p>
+<ul>
+<li>The Free plan keeps one job live at a time. To publish more, upgrade from <a href="#account">Plans &amp; billing</a>.</li>
+<li>You can edit Draft, Pending and Active jobs. Changes to an Active job may go back for review. In that case you will see "Changes submitted for review. They'll go live once approved".</li>
+<li>Closed and Archived jobs cannot be edited.</li>
+</ul>
+</article>
+
+<article id="jobs-page">
+<h3>The job page</h3>
+<p>Click a job's name to open it. The title bar shows the job status and, when screening is on, <span class="ui">Auto-screen on</span>.</p>
+<figure><button type="button" aria-label="Enlarge screenshot"><img src="img/job-pipeline.jpg" alt="Job page with stage cards, candidate table and Assistant button" loading="lazy" width="1440" height="723"></button><figcaption>A job's Dashboard tab with its pipeline.</figcaption></figure>
+<h4>Tabs</h4>
+<ul>
+<li><span class="ui">Dashboard</span>: the stage cards and the candidate table.</li>
+<li><span class="ui">Analytics</span>: applicants over time, for all time, the last 7 days or the last 24 hours.</li>
+<li><span class="ui">AI Sourcing</span>: an AI search that uses the job itself as the brief. It works like <a href="#sourcing-shortlist">Sourcing</a>.</li>
+</ul>
+<figure><button type="button" aria-label="Enlarge screenshot"><img src="img/job-analytics.jpg" alt="Job Performance chart of applicants over time" loading="lazy" width="1440" height="723"></button><figcaption>The Analytics tab.</figcaption></figure>
+<figure><button type="button" aria-label="Enlarge screenshot"><img src="img/job-ai-sourcing.jpg" alt="AI Sourcing tab on a job with ranked candidates marked In pipeline" loading="lazy" width="1440" height="723"></button><figcaption>The AI Sourcing tab inside a job.</figcaption></figure>
+<h4>Assistant and the job menu</h4>
+<p>The <span class="ui">Assistant</span> button sets up the job's AI tools:</p>
+<ul>
+<li><span class="ui">AI Screening</span>: <span class="ui">Generate from this Job</span>, <span class="ui">Start with Custom Criteria</span> or <span class="ui">Edit Existing Criteria</span>.</li>
+<li><span class="ui">AI Interview</span>: create the job's interview, or <span class="ui">View AI Interview</span> once it exists.</li>
+<li><span class="ui">Job Promotion</span>: advertise the job on job boards.</li>
+</ul>
+<p>The three dots next to Assistant open the job menu:</p>
+<ul>
+<li><span class="ui">Job Pipeline</span>: rename, add, reorder or remove sub-stages.</li>
+<li><span class="ui">Edit Job</span>, and <span class="ui">Hiring manager requests</span> for reviews shared by hiring managers.</li>
+<li><span class="ui">View job as</span> <span class="ui">Employer</span> or <span class="ui">Candidate</span>, each in a new tab.</li>
+<li><span class="ui">Job status</span>: close or archive the job.</li>
+<li><span class="ui">Invite Member</span> to invite hiring managers, and <span class="ui">Support</span>.</li>
+</ul>
+<h4>Candidate table</h4>
+<p>Switch between <span class="ui">All Candidates</span>, <span class="ui">Screening</span> and <span class="ui">Interview</span>. The table shows each candidate's <span class="ui">Stage</span>, <span class="ui">Status</span>, <span class="ui">Candidate Fit</span>, <span class="ui">AI CV Screening</span>, <span class="ui">AI Interview Status</span> and <span class="ui">AI match</span>. A dot next to a name means you have not opened that candidate yet. Use the star to mark favourites.</p>
+</article>
+
+<article id="jobs-stages">
+<h3>Stages and candidate statuses</h3>
+<p>Every candidate in a job has a <strong>stage</strong>, which is where they are in the process, and a <strong>status</strong>, which is a finer label your team controls.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Stage</th><th>Who is here</th></tr></thead>
+<tbody>
+<tr><td class="ui">Leads</td><td>People you sourced or added who have not applied yet.</td></tr>
+<tr><td class="ui">Applications</td><td>People who applied, or applicants you uploaded.</td></tr>
+<tr><td class="ui">Active</td><td>Candidates you are pursuing, split into Shortlisted, Screened and Interview by default.</td></tr>
+<tr><td class="ui">Pending Offer</td><td>Candidates you plan to make an offer to.</td></tr>
+<tr><td class="ui">Hired</td><td>Candidates who accepted. This is a final stage.</td></tr>
+<tr><td class="ui">Archived</td><td>Candidates you rejected or set aside. This is a final stage.</td></tr>
+</tbody></table></div>
+<p>To move a candidate, open the <span class="ui">Stage</span> dropdown in their row, or use <span class="ui">Move to</span> in their profile. Candidates move forward only, and nobody moves out of Hired or Archived.</p>
+<p>The <span class="ui">Status</span> dropdown lists the statuses set up in <a href="#candidate-statuses">Candidate statuses</a>, grouped by status group, for example "Reached Out" under Outreach or "Shortlisted" under Application.</p>
+</article>
+
+<article id="jobs-candidate">
+<h3>Work with a candidate</h3>
+<p>Click a candidate's name in the job to open their profile. The top bar of the profile has <span class="ui">Move to</span>, <span class="ui">Reject</span>, <span class="ui">Add to</span> (Campaign, Talent pool, Job or AI Interview), a star, and arrows to step through candidates.</p>
+<figure><button type="button" aria-label="Enlarge screenshot"><img src="img/job-candidate-screening.jpg" alt="Candidate profile in a job showing AI CV screening evidence per criterion" loading="lazy" width="1440" height="723"></button><figcaption>The AI CV Screening tab, with evidence for each criterion.</figcaption></figure>
+<p>The icons down the side open these tabs:</p>
+<ul>
+<li><span class="ui">Resume</span>, with options to open it in a new tab or download it.</li>
+<li><span class="ui">Profile</span> and <span class="ui">Notes</span> for your team.</li>
+<li><span class="ui">Application History</span> and <span class="ui">Screening</span>, which shows the candidate's answers to your screening questions.</li>
+<li><span class="ui">AI CV Screening</span>: a Good Match, Potential Fit or Not A Match verdict with a score and the evidence for each criterion.</li>
+<li><span class="ui">AI Interview</span> (the report) and <span class="ui">Interview Journey</span> (every invite, call and attempt).</li>
+</ul>
+<h4>Reject a candidate</h4>
+<p>Select <span class="ui">Reject</span> and choose a reason: Exceeds salary range, Insufficient qualification, Insufficient skills, Irrelevant industry experience, Lack of relevant experience, Nationality requirement not met, Not a good match, Too junior, Too senior or Candidate is not interested. Leave <span class="ui">Notify the candidate</span> on to send the job's rejection email. Rejecting cannot be undone.</p>
+<p>Use <span class="ui">Report</span> to tell the Qureos team what is inaccurate about a candidate's profile. The team reviews every report.</p>
+</article>
+
+<article id="jobs-screening">
+<h3>AI screening</h3>
+<p>AI screening reads each candidate's CV and screening answers and scores them against your criteria. Once set up, every new application to the job is screened automatically and the job shows <span class="ui">Auto-screen on</span>.</p>
+<ol class="flow">
+<li><span>Open the job and select <span class="ui">Assistant</span>, then <span class="ui">AI Screening</span>.</span></li>
+<li><span>Choose <span class="ui">Generate from this Job</span> to let AI write the criteria, or <span class="ui">Start with Custom Criteria</span> to write your own.</span></li>
+<li><span>For each criterion, choose where the AI should check: the CV, the screening questions, or both.</span></li>
+<li><span>Optionally open <span class="ui">Score thresholds</span> and pick Strict, Balanced or Lenient. This controls how scores turn into Good fit, Potential fit and Not a fit.</span></li>
+<li><span>Save. New applicants are screened from now on.</span></li>
+</ol>
+<p>Results show in the <span class="ui">Candidate Fit</span> and <span class="ui">AI CV Screening</span> columns. To screen people who were already in the job, select them and choose <span class="ui">Run AI screening</span>, or use <span class="ui">Re-run screening</span> in the Screening view.</p>
+<div class="note warn"><b>Costs credits</b><p>Screening uses 0.5 credits per candidate. If your balance runs out, the screening column shows "Out of credits" until you top up.</p></div>
+</article>
+
+<article id="jobs-interview">
+<h3>Send an AI interview</h3>
+<p>First set up the job's interview with <span class="ui">Assistant</span> then <span class="ui">AI Interview</span>. After that, each candidate row has a <span class="ui">Start interview</span> button. To invite many at once, select them and choose <span class="ui">Send interview</span>.</p>
+<h4>Setup</h4>
+<ul>
+<li><strong>Interview mode</strong>: <span class="ui">Video</span>, which needs the candidate's camera, or <span class="ui">Voice only</span>.</li>
+<li><strong>How should we reach them?</strong> <span class="ui">Send a link</span> that the candidate opens at any time, or a <span class="ui">Phone call</span> where the AI calls the candidate. Video interviews cannot be done by phone.</li>
+<li><strong>Interview language</strong>: English or Arabic.</li>
+</ul>
+<h4>Schedule (phone calls only)</h4>
+<ul>
+<li>Choose <span class="ui">Call now</span> or <span class="ui">Schedule later</span>.</li>
+<li>Calls run between 10 AM and 8 PM on working days in the candidate's local time zone, and a scheduled call must be at least an hour from now.</li>
+<li>Set a <span class="ui">Retry policy</span> for when the candidate does not pick up: No retries, Quick follow-up, Persistent, or Custom with up to 5 retries.</li>
+<li>When your company has an approved WhatsApp template, you can also send a WhatsApp reminder before a scheduled call.</li>
+</ul>
+<p>Review the summary and send. Progress appears in the <span class="ui">AI Interview Status</span> column, and the report appears in the candidate's AI Interview tab once it is ready.</p>
+<div class="note warn"><b>Costs credits</b><p>AI interviews use 0.3 credits per minute by link and 0.45 credits per minute by phone.</p></div>
+</article>
+
+<article id="jobs-more">
+<h3>Upload, filter, promote and share</h3>
+<h4>Upload candidates</h4>
+<p>On an Active job, select <span class="ui">Upload candidates</span>. Choose whether you are adding <strong>applicants</strong> (people who applied elsewhere, which needs a CV with an email and phone number) or <strong>leads</strong>. Then tell Qureos where they came from and drop in their CVs as PDF or DOCX files. Pending, Draft and Closed jobs cannot take uploads.</p>
+<h4>Smart Filter</h4>
+<p><span class="ui">Smart Filter</span> narrows the candidate table by job titles, location and experience, skills, gender and nationality, companies, industry, education and language, and the date they were added.</p>
+<h4>Job Promotion</h4>
+<p>From <span class="ui">Assistant</span>, choose <span class="ui">Job Promotion</span> to reach more candidates. There are three tabs:</p>
+<ul>
+<li><span class="ui">Premium Job Boards</span>: paid placements on selected boards.</li>
+<li><span class="ui">Pay Per Click</span>: a daily budget on job boards or social media, with a minimum daily spend and a minimum number of days.</li>
+<li><span class="ui">Organic Job Boards</span>: free postings on job boards in the countries you pick.</li>
+</ul>
+<p>Your selections build an invoice, which you submit for approval. Once approved, you can see where the job is live.</p>
+<h4>Hiring managers</h4>
+<p>Choose <span class="ui">Invite Member</span> in the job menu to invite up to 20 hiring managers at a time to review candidates for that job. Their feedback arrives under <span class="ui">Hiring manager requests</span>, where you can filter by rating and mark each request as done.</p>
+<h4>Close or archive a job</h4>
+<p>In the job menu, use <span class="ui">Job status</span> to close the job or archive it. Closing stops new candidates from coming in. Neither action can be undone, so close a job only when the role is filled or cancelled.</p>
+</article>
+</section>
+
+<!-- ================= ORGANISE ================= -->
+<section class="module" id="organise" aria-labelledby="h-org">
+<h2 id="h-org">Organise your work</h2>
+
+<article id="workspaces">
+<h3>Workspaces</h3>
+<p>Workspaces keep jobs and sourcing searches apart, for example one per team, department or client. Everyone starts with a <span class="ui">Default Workspace</span>.</p>
+<figure><button type="button" aria-label="Enlarge screenshot"><img src="img/workspaces.jpg" alt="Workspaces grid with the Default Workspace marked Active" loading="lazy" width="1440" height="723"></button><figcaption>The Workspaces page.</figcaption></figure>
+<ul>
+<li>Select <span class="ui">Create workspace</span> and give it a name of up to 64 characters.</li>
+<li>Select <span class="ui">Open</span> on a card to make it active and go to its jobs. The active one is labelled <span class="ui">Active</span>.</li>
+<li>Use the three dots on a card to <span class="ui">Rename</span> or <span class="ui">Delete</span> it. The Default Workspace cannot be deleted.</li>
+<li>You can also switch workspace from the switcher at the top of the sidebar.</li>
+</ul>
+<div class="note warn"><b>Deleting is permanent</b><p>Deleting a workspace removes it and everything in it. This cannot be undone.</p></div>
+</article>
+
+<article id="talent-pool">
+<h3>Talent Pool</h3>
+<p>A talent pool is a saved list of candidates you want to come back to. The top of the page counts your total, unlocked and uploaded candidates.</p>
+<figure><button type="button" aria-label="Enlarge screenshot"><img src="img/talent-pool-list.jpg" alt="Talent Pool page with totals and pool cards" loading="lazy" width="1440" height="723"></button><figcaption>Your talent pools.</figcaption></figure>
+<ul>
+<li><strong>Unlocked Candidates</strong> is the default pool. Everyone whose contact details you revealed lands here automatically.</li>
+<li>Select <span class="ui">Create talent pool</span> to make your own, for example "Product Designers". Use the three dots on a pool to rename or delete it.</li>
+<li>Inside a pool, select <span class="ui">Add Candidate</span> to upload CVs: PDF only, up to 5 MB each and 50 files at a time. Processing continues in the background.</li>
+</ul>
+<figure><button type="button" aria-label="Enlarge screenshot"><img src="img/talent-pool-detail.jpg" alt="Unlocked Candidates pool table with name, position, company, source, jobs and added on" loading="lazy" width="1440" height="723"></button><figcaption>Inside a pool.</figcaption></figure>
+<p>Tick candidates to <span class="ui">Copy to</span> or <span class="ui">Move to</span> another pool, <span class="ui">Download CVs</span> (up to 20 at once) or <span class="ui">Delete</span> them. In the default pool you can only copy and download. Click a name to open the profile and use <span class="ui">Add to</span> to send the candidate to a job, campaign or AI interview.</p>
+</article>
+</section>
+
+<!-- ================= ENGAGE ================= -->
+<section class="module" id="engage" aria-labelledby="h-eng">
+<h2 id="h-eng">Engage candidates</h2>
+
+<article id="campaigns">
+<h3>Campaigns</h3>
+<p>Campaigns are automated email sequences sent from your own inbox. Replies land in your mailbox and sending does not use credits.</p>
+<figure><button type="button" aria-label="Enlarge screenshot"><img src="img/campaigns-list.jpg" alt="Campaigns list with channel, type, status, candidates and replied columns" loading="lazy" width="1440" height="723"></button><figcaption>The Campaigns list.</figcaption></figure>
+<h4>Campaign types</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>Used for</th></tr></thead>
+<tbody>
+<tr><td class="ui">Outreach</td><td>Reaching sourced candidates and leads. Up to 10 steps.</td></tr>
+<tr><td class="ui">Application Confirmation</td><td>The email a candidate gets after applying to a job. One message.</td></tr>
+<tr><td class="ui">Rejection</td><td>The email a candidate gets when you reject them. One message.</td></tr>
+<tr><td class="ui">AI Interview</td><td>The invite sent when you trigger an AI interview.</td></tr>
+</tbody></table></div>
+<h4>Create a campaign</h4>
+<ol class="flow">
+<li><span>Select <span class="ui">New campaign</span>.</span></li>
+<li><span>Pick the <span class="ui">Campaign type</span> and give it a name of up to 80 characters. Email is the sending channel.</span></li>
+<li><span>Select <span class="ui">Create campaign</span>. The editor opens so you can write the sequence.</span></li>
+</ol>
+<h4>Statuses and actions</h4>
+<ul>
+<li><span class="ui">Active</span>: sending.</li>
+<li><span class="ui">Incomplete</span>: missing a sender or step content. Finish it in the editor.</li>
+<li><span class="ui">Needs inbox</span>: the sending inbox is not connected. Reconnect it in <a href="#integrations">Integrations</a>.</li>
+<li><span class="ui">Paused</span>: not sending until you activate it again.</li>
+<li><span class="ui">Archived</span>: read-only, in the Archived tab.</li>
+</ul>
+<p>The three dots on a row offer <span class="ui">View candidates</span>, <span class="ui">Edit</span>, <span class="ui">Pause</span> or <span class="ui">Activate</span>, and <span class="ui">Archive</span>. Archiving cannot be reversed.</p>
+<p>Candidates join a campaign from Sourcing, a job, a talent pool or an AI interview, using <span class="ui">Add to</span> then <span class="ui">Campaign</span>. <span class="ui">View candidates</span> shows, for each person, the next step and whether they opened, replied or bounced.</p>
+</article>
+
+<article id="campaign-editor">
+<h3>Write a campaign sequence</h3>
+<figure><button type="button" aria-label="Enlarge screenshot"><img src="img/campaign-editor.jpg" alt="Edit campaign screen with sender, CC, step subject and variable chips" loading="lazy" width="1440" height="723"></button><figcaption>The campaign editor.</figcaption></figure>
+<ul>
+<li><strong>Send through</strong>: the connected Gmail or Outlook inbox the emails come from.</li>
+<li><strong>CC</strong>: up to 20 addresses that get a copy of every email.</li>
+<li><strong>Steps</strong>: each step has a subject and an email body of up to 2,000 characters. Use the pencil to rename a step and <span class="ui">Add step</span> to add another.</li>
+<li><strong>Generate with AI</strong> drafts the subject and body for that step based on the campaign type and its place in the sequence.</li>
+<li><strong>Variables</strong> insert personal details: First name, Last name, Full name, Current job title, Current company, My company, Job link and Job title.</li>
+<li><strong>When to send</strong>: the first step can go Immediately, After 12 hours, After 24 hours, Tomorrow at 9 AM or Next Monday at 9 AM. Later steps go 12, 24 or 48 hours after the previous one.</li>
+</ul>
+<p>Select <span class="ui">Save campaign</span>. If the sender or any step is missing, Qureos warns you that the campaign won't send until it is complete.</p>
+</article>
+
+<article id="ai-interview">
+<h3>AI Interview</h3>
+<p>The AI Interview module is where you build reusable interviews, invite candidates who are not tied to a job, and read the results.</p>
+<figure><button type="button" aria-label="Enlarge screenshot"><img src="img/ai-interview-list.jpg" alt="AI Interview list with status, connected campaign and candidates" loading="lazy" width="1440" height="723"></button><figcaption>The AI Interview list.</figcaption></figure>
+<h4>Create an interview</h4>
+<p>Select <span class="ui">Create AI Interview</span> and choose how to start:</p>
+<ul>
+<li><span class="ui">Generate with Job Description</span>: paste a job description of at least 200 characters.</li>
+<li><span class="ui">Generate from Job</span>: pick one of your jobs.</li>
+<li><span class="ui">Start with Custom Criteria</span>: list up to 5 things the AI should assess, such as "React expertise".</li>
+</ul>
+<figure><button type="button" aria-label="Enlarge screenshot"><img src="img/ai-interview-create-menu.jpg" alt="Create AI Interview menu with three ways to start" loading="lazy" width="1440" height="723"></button><figcaption>Three ways to start an interview.</figcaption></figure>
+<p>Then follow the setup steps:</p>
+<ol class="flow">
+<li><span><strong>Interview Questions</strong>: AI suggests questions. Select up to 5, edit any of them, or add your own.</span></li>
+<li><span><strong>Personality</strong> (optional): score traits such as openness or conscientiousness, with up to 2 questions per trait.</span></li>
+<li><span><strong>Interview Settings</strong>: name the interview and connect an AI Interview email campaign for the invite.</span></li>
+<li><span><strong>Review</strong>: check everything and confirm. Once created, the interview and its questions cannot be edited, so read the questions carefully.</span></li>
+</ol>
+<p>You can save a draft at any step and continue later. Drafts show as <span class="ui">Draft</span> in the list.</p>
+<h4>Invite candidates</h4>
+<p>Open an active interview and select <span class="ui">Upload candidates</span> to add CVs, or add candidates from Sourcing, a job or a talent pool with <span class="ui">Add to</span> then <span class="ui">AI interview</span>. Then send the interview from the candidate's row. The options are the same as in a job: video or voice, link or phone call, English or Arabic. See <a href="#jobs-interview">Send an AI interview</a>.</p>
+<p>The three dots on an interview offer <span class="ui">Duplicate Interview</span>, <span class="ui">Attach to Job</span>, <span class="ui">View Interview</span> and <span class="ui">Archive Interview</span>. Archiving is permanent.</p>
+</article>
+
+<article id="ai-interview-results">
+<h3>Interview results and reports</h3>
+<p>The interview page counts <span class="ui">Total Candidates</span>, <span class="ui">Awaiting interview</span> and <span class="ui">Completed</span>. The table shows each candidate's status, fit, AI match score and how many questions they answered well.</p>
+<figure><button type="button" aria-label="Enlarge screenshot"><img src="img/ai-interview-detail.jpg" alt="Interview page with candidates, status, fit, AI match and View report buttons" loading="lazy" width="1440" height="723"></button><figcaption>An interview with completed candidates.</figcaption></figure>
+<p>Select <span class="ui">View report</span> to read the full report, or the download icon to save it. A report includes:</p>
+<ul>
+<li>A fit label, the AI match score and when it was generated.</li>
+<li>An <span class="ui">Executive summary</span> and an <span class="ui">Interview summary</span>.</li>
+<li>Key strengths, a gap analysis and how the candidate meets the job requirements.</li>
+<li>For each question: the ideal answer, the candidate's answer, the evidence and the answer recording.</li>
+<li>The full interview recording and transcript, and personality insights if you scored traits.</li>
+</ul>
+<figure><button type="button" aria-label="Enlarge screenshot"><img src="img/ai-interview-report.jpg" alt="Interview report with fit, AI match, executive summary and interview summary" loading="lazy" width="1440" height="723"></button><figcaption>An AI interview report.</figcaption></figure>
+</article>
+</section>
+
+<!-- ================= SETTINGS ================= -->
+<section class="module" id="settings" aria-labelledby="h-set">
+<h2 id="h-set">Settings</h2>
+
+<article id="configuration">
+<h3>Configuration</h3>
+<p>Open <span class="ui">Configuration</span> at the bottom of the sidebar. It has four areas: Company Profile, Candidate Statuses, Integrations and Career page.</p>
+<figure><button type="button" aria-label="Enlarge screenshot"><img src="img/configuration.jpg" alt="Configuration page with four cards" loading="lazy" width="1440" height="723"></button><figcaption>The Configuration page.</figcaption></figure>
+</article>
+
+<article id="company-profile">
+<h3>Company profile</h3>
+<p>Your company profile is what candidates see about you, and it fills in the company details on your jobs. A progress card on the right shows how complete it is and what is missing.</p>
+<figure><button type="button" aria-label="Enlarge screenshot"><img src="img/company-profile.jpg" alt="Company profile with cover photo, logo, public link and completion steps" loading="lazy" width="1440" height="723"></button><figcaption>The company profile.</figcaption></figure>
+<ul>
+<li>Click the camera icon to change the cover photo, and the logo box to upload a logo (PNG, JPG, JPEG or GIF, up to 10 MB).</li>
+<li>Click the pencil next to the company name to edit the details: name, handle, number of employees, description, industries, country and website, plus Facebook, Instagram, LinkedIn and Twitter links.</li>
+<li>The link under the name opens your public company page.</li>
+</ul>
+</article>
+
+<article id="candidate-statuses">
+<h3>Candidate statuses</h3>
+<p>Statuses are the labels in the <span class="ui">Status</span> column of every job. They are grouped, for example Application, Outreach, Offer, Hired and Archived.</p>
+<figure><button type="button" aria-label="Enlarge screenshot"><img src="img/candidate-statuses.jpg" alt="Candidate Statuses page with groups and default and custom statuses" loading="lazy" width="1440" height="723"></button><figcaption>Candidate statuses, grouped.</figcaption></figure>
+<ul>
+<li>Statuses marked <span class="ui">Default</span> come with Qureos and cannot be changed.</li>
+<li>Select <span class="ui">Create Status</span>, pick or create a status group, choose a colour and enter a name of up to 64 characters.</li>
+<li>Use the pencil to edit your own statuses and the box icon to archive them. Archived statuses move to the <span class="ui">Archived</span> tab.</li>
+</ul>
+</article>
+
+<article id="integrations">
+<h3>Integrations</h3>
+<figure><button type="button" aria-label="Enlarge screenshot"><img src="img/integrations.jpg" alt="Integrations page with Gmail, Microsoft Outlook and LinkedIn Job Post" loading="lazy" width="1440" height="723"></button><figcaption>The Integrations page.</figcaption></figure>
+<ul>
+<li><strong>Outreach Messaging</strong>: <span class="ui">Connect Gmail</span> or <span class="ui">Connect Microsoft Outlook</span>. You sign in with the provider and come back to Qureos. Campaigns, confirmation emails and rejection emails all send from this inbox.</li>
+<li><strong>Job Posting</strong>: <span class="ui">Linkedin Job Post</span>. Select <span class="ui">Connect</span> and enter your LinkedIn Company ID to post jobs to your company page.</li>
+<li><strong>ATS and CRM</strong>: 60 applicant tracking systems (including Ashby, BambooHR, Bullhorn, Workable, Workday and Zoho Recruit) and 21 CRMs (including HubSpot). These are part of higher plans. Select <span class="ui">Talk to Sales</span> or <span class="ui">Upgrade</span> to enable one.</li>
+</ul>
+<p>Use <span class="ui">Search integrations</span> to find a tool by name.</p>
+<div class="note tip"><b>Tip</b><p>Connect your inbox before you publish your first job. Without it, application confirmations and rejection emails cannot send, and campaigns show "Needs inbox".</p></div>
+</article>
+
+<article id="career-page">
+<h3>Career page</h3>
+<p>The career page is a widget that shows your live Qureos jobs on your own website, with one line of code. Changes save as a draft and go live only when you select <span class="ui">Publish</span>. Use <span class="ui">Discard</span> to drop unpublished changes.</p>
+<figure><button type="button" aria-label="Enlarge screenshot"><img src="img/career-page.jpg" alt="Career page editor with branding options and a live preview of the jobs widget" loading="lazy" width="1440" height="723"></button><figcaption>The career page editor with its live preview.</figcaption></figure>
+<ol class="flow">
+<li><span><strong>Brand the widget</strong>: upload your logo, pick a theme colour for the buttons and highlighted job, choose heading and body fonts, and decide whether to show "Powered by Qureos". Removing the badge needs a paid plan.</span></li>
+<li><span><strong>Choose where it goes</strong>: a full careers page, or a section inside an existing page.</span></li>
+<li><span><strong>Add the widget to your website</strong>: copy the code and paste it into your site.</span></li>
+</ol>
+<p>The preview on the right updates as you edit. Switch between <span class="ui">Wide</span> and <span class="ui">Narrow</span> to check desktop and mobile, or <span class="ui">Open in new tab</span>.</p>
+</article>
+
+<article id="account">
+<h3>Profile, plans and credits</h3>
+<h4>Profile</h4>
+<p>Open your name in the top bar, then <span class="ui">Profile</span>. Update your photo, first and last name and phone number, then select <span class="ui">Save changes</span>. Your email cannot be changed here.</p>
+<h4>Plans &amp; billing</h4>
+<p>Open your name, then <span class="ui">Plans &amp; billing</span>, to compare plans, switch between monthly and yearly prices, upgrade, or buy credit packs.</p>
+<figure><button type="button" aria-label="Enlarge screenshot"><img src="img/billing-plans.jpg" alt="Plans page with credit packs and Free, Solo, Team and Enterprise plans" loading="lazy" width="1440" height="723"></button><figcaption>Plans &amp; billing.</figcaption></figure>
+<h4>Credits</h4>
+<p>Click the credit balance in the top bar to open the Credits page. It shows your balance, a bar of usage by module (Unlock candidate, AI Sourcing search, AI Interview, AI Screening, Email reveals, Phone reveals) and every transaction, grouped by day. Each entry shows who or what used the credits, the type, the details, the amount and the balance after it.</p>
+<figure><button type="button" aria-label="Enlarge screenshot"><img src="img/credits.jpg" alt="Credits page with balance, usage by module and credit activity by day" loading="lazy" width="1440" height="723"></button><figcaption>The Credits page.</figcaption></figure>
+</article>
+</section>
+
+<!-- ================= REFERENCE ================= -->
+<section class="module" id="reference" aria-labelledby="h-ref">
+<h2 id="h-ref">Reference</h2>
+
+<article id="glossary">
+<h3>Status glossary</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Where you see it</th><th>Label</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Sourcing</td><td class="ui">Look first</td><td>The agent's top pick in a shortlist.</td></tr>
+<tr><td>Sourcing</td><td class="ui">Strong fit</td><td>The candidate matches most criteria strongly.</td></tr>
+<tr><td>Sourcing</td><td class="ui">In pipeline</td><td>The candidate is already in one of your jobs.</td></tr>
+<tr><td>Jobs</td><td class="ui">Auto-screen on</td><td>New applicants to the job are screened automatically.</td></tr>
+<tr><td>Jobs</td><td class="ui">Good fit, Potential fit, Not a fit</td><td>The AI screening verdict for a candidate.</td></tr>
+<tr><td>Jobs</td><td class="ui">Not screened</td><td>Screening has not run for this candidate yet.</td></tr>
+<tr><td>Jobs</td><td class="ui">Out of credits</td><td>Screening stopped because the balance ran out.</td></tr>
+<tr><td>Campaigns</td><td class="ui">Needs inbox</td><td>The sending inbox is disconnected.</td></tr>
+<tr><td>Campaigns</td><td class="ui">Incomplete</td><td>The campaign has no sender or an empty step.</td></tr>
+<tr><td>AI Interview</td><td class="ui">Draft</td><td>Setup was saved but not finished.</td></tr>
+<tr><td>AI Interview</td><td class="ui">Completed</td><td>The candidate finished the interview and a report is available.</td></tr>
+</tbody></table></div>
+</article>
+
+<article id="faq">
+<h3>Questions and fixes</h3>
+<h4>Why can't I sign in with my Gmail address?</h4>
+<p>Qureos needs a work email to identify your company. Use your company email, or Google or Microsoft with your work account.</p>
+<h4>My job has been Pending for a while.</h4>
+<p>New jobs are reviewed before they go live, usually within 24 hours. If it takes longer, contact support from the job menu.</p>
+<h4>Why can't I upload candidates to my job?</h4>
+<p>Uploads work only on Active jobs. Wait for the job to be approved, or check that it is not closed.</p>
+<h4>A sourcing search failed.</h4>
+<p>Select <span class="ui">Start a new search</span> and describe the role again, or open <span class="ui">New sourcing</span>. Broader briefs with fewer must-haves usually return more people.</p>
+<h4>My campaign is not sending.</h4>
+<p>Check its status. <span class="ui">Needs inbox</span> means you should reconnect Gmail or Outlook in Integrations. <span class="ui">Incomplete</span> means a sender or a step is missing in the editor. <span class="ui">Paused</span> means you need to activate it.</p>
+<h4>I can't edit my AI interview questions.</h4>
+<p>Questions are locked once an interview is created, so every candidate is assessed the same way. Use <span class="ui">Duplicate Interview</span>, change the copy, and use that instead.</p>
+<h4>Can I undo an archive or a rejection?</h4>
+<p>No. Archiving a job, campaign or interview, closing a job, and rejecting a candidate are all permanent. Duplicate a job or interview if you need it again.</p>
+<h4>How do I add more credits?</h4>
+<p>On a paid plan, buy a credit pack from <span class="ui">Plans &amp; billing</span>. On the Free plan, upgrade first, or select <span class="ui">Talk to Sales</span>.</p>
+</article>
+
+<article id="help">
+<h3>Get help</h3>
+<ul>
+<li><span class="ui">Talk to Sales</span> in the sidebar books a call with the Qureos team about plans, integrations or onboarding.</li>
+<li><span class="ui">Support</span> in any job's menu opens "Need Help?", where <span class="ui">Send an Email</span> writes to the support team.</li>
+<li><span class="ui">Knowledge Base</span> in the sidebar and the question mark in the top bar both open this guide.</li>
+</ul>
+</article>
+
+<footer class="end">Qureos Knowledge Base. Screenshots use sample candidate names and contact details.</footer>
+</div>
+</main>
+</div>
+
+<button class="icon-btn back-top" id="backTop" aria-label="Back to top">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+<dialog class="zoom" id="zoom" aria-label="Screenshot">
+  <button class="icon-btn" id="zoomClose" aria-label="Close">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+  </button>
+  <img id="zoomImg" alt="">
+  <p id="zoomCap"></p>
+</dialog>
+
+<dialog class="spot" id="spot" aria-label="Search the guide">
+  <div class="spot-field">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <div class="spot-ghost" id="spotGhost" aria-hidden="true"></div>
+    <input id="spotInput" type="search" placeholder="Search features, steps and questions" autocomplete="off" spellcheck="false"
+      role="combobox" aria-label="Search the guide" aria-expanded="true" aria-controls="spotList" aria-autocomplete="list">
+  </div>
+  <div class="spot-note" id="spotNote" aria-live="polite"></div>
+  <ul class="spot-list" id="spotList" role="listbox" aria-label="Results"></ul>
+  <div class="spot-foot" aria-hidden="true">
+    <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> Select</span>
+    <span><kbd>&crarr;</kbd> Open</span>
+    <span><kbd>Tab</kbd> Complete</span>
+    <span class="end"><kbd>Esc</kbd> Close</span>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+                set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+
+  // Theme
+  var saved = store.get('kb-theme');
+  if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+  document.getElementById('themeBtn').addEventListener('click', function () {
+    var current = root.getAttribute('data-theme') ||
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var next = current === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    store.set('kb-theme', next);
+  });
+
+  // Reading time
+  var words = document.querySelector('.content').innerText.trim().split(/\s+/).length;
+  document.getElementById('readTime').textContent = Math.max(1, Math.round(words / 220)) + ' min read';
+
+  // Mobile nav
+  var body = document.body, menuBtn = document.getElementById('menuBtn');
+  function setNav(open) { body.classList.toggle('nav-open', open); menuBtn.setAttribute('aria-expanded', String(open)); }
+  menuBtn.addEventListener('click', function () { setNav(!body.classList.contains('nav-open')); });
+  document.querySelectorAll('.side a').forEach(function (a) { a.addEventListener('click', function () { setNav(false); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setNav(false); });
+  document.getElementById('scrim').addEventListener('click', function () { setNav(false); });
+
+  // Active section in the sidebar
+  var links = Array.prototype.slice.call(document.querySelectorAll('.side a'));
+  var byId = {}; links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+  var targets = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); }).filter(Boolean);
+  function markActive() {
+    var y = window.scrollY + 120, current = targets[0];
+    for (var i = 0; i < targets.length; i++) { if (targets[i].offsetTop <= y) current = targets[i]; }
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) current = targets[targets.length - 1];
+    links.forEach(function (a) { a.classList.remove('active'); a.removeAttribute('aria-current'); });
+    var link = current && byId[current.id];
+    if (link) {
+      link.classList.add('active'); link.setAttribute('aria-current', 'true');
+      // Keep the active link visible inside the sidebar without moving the page.
+      var side = document.getElementById('side');
+      var top = link.offsetTop, bottom = top + link.offsetHeight;
+      if (top - 48 < side.scrollTop) side.scrollTop = Math.max(0, top - 48);
+      else if (bottom + 24 > side.scrollTop + side.clientHeight) side.scrollTop = bottom + 24 - side.clientHeight;
+    }
+    document.getElementById('backTop').classList.toggle('show', window.scrollY > 800);
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { markActive(); ticking = false; }); } }, { passive: true });
+  markActive();
+  document.getElementById('backTop').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); document.getElementById('content').focus({ preventScroll: true }); });
+
+  // ---------- Search box (opens with Ctrl K / Cmd K or "/") ----------
+  var spot = document.getElementById('spot'), sIn = document.getElementById('spotInput');
+  var sList = document.getElementById('spotList'), sGhost = document.getElementById('spotGhost');
+  var sNote = document.getElementById('spotNote'), sBtn = document.getElementById('searchBtn');
+  var isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+  document.querySelectorAll('.kbd-mod').forEach(function (k) { k.textContent = isMac ? '⌘' : 'Ctrl'; });
+
+  var STOP = ' a about after all an and any are as at be been before but by can cant could did do does dont for from get got has have how i if im in into is it its just me much many my need not of on one or our should so some that the their them then there these they this to use using want was we were what when where which who why will with would you your ';
+  // Words people type that the guide says differently.
+  var SYN = {
+    cancel: ['subscription', 'plan', 'refund'], subscription: ['plan', 'billing'], price: ['plan', 'credit'], pricing: ['plan', 'credit'],
+    cost: ['credit', 'plan'], costs: ['credit', 'plan'], pay: ['billing', 'plan'], payment: ['billing', 'plan'], invoice: ['billing'],
+    money: ['credit', 'plan'], upgrade: ['plan'], trial: ['solo', 'plan'], free: ['plan'], login: ['sign'], log: ['sign'], signin: ['sign'],
+    signup: ['sign', 'account'], register: ['sign', 'account'], password: ['magic', 'sign'], sso: ['microsoft', 'google', 'sign'],
+    delete: ['archive', 'remove'], remove: ['archive', 'delete'], undo: ['archive', 'permanent'], restore: ['archive'],
+    invite: ['member'], teammate: ['member'], colleague: ['member'], mode: ['appearance'], seat: ['member', 'plan'], seats: ['member', 'plan'],
+    team: ['member', 'workspace'], user: ['member'], users: ['member'],
+    ats: ['integration'], greenhouse: ['integration', 'ats'], workday: ['integration', 'ats'], crm: ['integration'],
+    inbox: ['gmail', 'outlook'], mailbox: ['gmail', 'outlook'], gmail: ['inbox'], outlook: ['inbox'],
+    phone: ['reveal'], number: ['phone', 'reveal'], contact: ['reveal', 'email', 'phone'], cv: ['resume'], resume: ['cv'],
+    outreach: ['campaign', 'sequence'], sequence: ['campaign', 'step'], message: ['campaign', 'email'], follow: ['step', 'campaign'],
+    applicant: ['candidate', 'application'], applicants: ['candidate', 'application'], application: ['applicant'],
+    pipeline: ['stage'], stage: ['pipeline'], vacancy: ['job'], opening: ['job'], role: ['job'], post: ['job', 'publish'], posting: ['job', 'publish'],
+    advert: ['promote', 'job'], boards: ['promote'], dark: ['appearance', 'theme'], theme: ['appearance'], arabic: ['language'],
+    language: ['arabic'], search: ['sourcing'], source: ['sourcing'], find: ['sourcing'], score: ['match', 'fit'], rank: ['match', 'shortlist'],
+    call: ['phone', 'interview'], video: ['interview'], voice: ['interview'], report: ['result'], transcript: ['report'],
+    widget: ['career', 'embed'], embed: ['career'], website: ['career'], logo: ['company', 'profile'], status: ['statuses']
+  };
+
+  function norm(t) { return (t || '').toLowerCase().replace(/[‘’']/g, '').replace(/[^a-z0-9&+]+/g, ' ').trim(); }
+  function stem(w) {
+    if (w.length > 5 && /ies$/.test(w)) return w.slice(0, -3) + 'y';
+    if (w.length > 5 && /ing$/.test(w)) return w.slice(0, -3);
+    if (w.length > 4 && /ed$/.test(w)) return w.slice(0, -2);
+    if (w.length > 3 && /[^s]s$/.test(w)) return w.slice(0, -1);
+    return w;
+  }
+  function esc(t) { return t.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function reEsc(t) { return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function slug(t) { return norm(t).replace(/ /g, '-').slice(0, 48).replace(/-+$/, ''); }
+
+  // Build the index from the page itself, so it never drifts from the copy.
+  var entries = [], vocab = Object.create(null), usedIds = Object.create(null);
+  document.querySelectorAll('[id]').forEach(function (e) { usedIds[e.id] = 1; });
+  function addWords(text, weight) {
+    norm(text).split(' ').forEach(function (w) { if (w.length > 2 && STOP.indexOf(' ' + w + ' ') === -1) vocab[w] = (vocab[w] || 0) + weight; });
+  }
+  function add(type, title, crumb, body, href, el) {
+    entries.push({ type: type, title: title, crumb: crumb, body: body, href: href, el: el,
+      t: ' ' + norm(title), c: ' ' + norm(crumb.join(' ')), b: ' ' + norm(body) });
+  }
+  document.querySelectorAll('section.module').forEach(function (sec) {
+    var mod = sec.querySelector('h2').textContent.trim();
+    sec.querySelectorAll('article').forEach(function (art) {
+      var title = art.querySelector('h3').textContent.trim(), head = null;
+      add('page', title, [mod], art.innerText.replace(/\s+/g, ' '), '#' + art.id, art);
+      addWords(title, 6);
+      art.querySelectorAll('h4, p, li, tr, figcaption').forEach(function (n) {
+        if (n.tagName === 'H4') {
+          if (!n.id) { var id = art.id + '-' + slug(n.textContent), k = id, i = 2; while (usedIds[k]) k = id + '-' + i++; n.id = k; usedIds[k] = 1; }
+          head = n;
+          add('heading', n.textContent.trim(), [mod, title], '', '#' + n.id, n);
+          addWords(n.textContent, 4);
+          return;
+        }
+        if (n.tagName === 'TR' && n.querySelector('th')) return;
+        if (n.tagName === 'P' && n.closest('li')) return;
+        var text = n.tagName === 'TR'
+          ? Array.prototype.map.call(n.cells, function (c) { return c.innerText.replace(/\s+/g, ' ').trim(); }).join(' · ')
+          : n.innerText.replace(/\s+/g, ' ').trim();
+        if (text.length < 12) return;
+        add('text', head ? head.textContent.trim() : title, head ? [mod, title] : [mod], text, head ? '#' + head.id : '#' + art.id, n);
+        addWords(text, 1);
+      });
+    });
+  });
+  var vocabList = Object.keys(vocab);
+
+  // Damerau-Levenshtein distance, capped for speed.
+  function dist(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    var d = [], i, j;
+    for (i = 0; i <= a.length; i++) { d[i] = [i]; }
+    for (j = 0; j <= b.length; j++) d[0][j] = j;
+    for (i = 1; i <= a.length; i++) {
+      var rowMin = Infinity;
+      for (j = 1; j <= b.length; j++) {
+        var cost = a[i - 1] === b[j - 1] ? 0 : 1;
+        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+        rowMin = Math.min(rowMin, d[i][j]);
+      }
+      if (rowMin > max) return max + 1;
+    }
+    return d[a.length][b.length];
+  }
+  function known(w) { var s = stem(w); for (var i = 0; i < vocabList.length; i++) if (vocabList[i].indexOf(s) === 0) return true; return false; }
+  function correct(w) {
+    if (w.length < 4 || known(w) || SYN[w]) return w;
+    var max = w.length <= 5 ? 1 : 2, best = null, bestD = max + 1, bestF = 0;
+    vocabList.forEach(function (v) {
+      var dd = dist(w, v, max);
+      if (dd < bestD || (dd === bestD && vocab[v] > bestF)) { best = v; bestD = dd; bestF = vocab[v]; }
+    });
+    return best && bestD <= max ? best : w;
+  }
+  // Phrases that mean something different from their words on their own.
+  var PHRASES = [[/\blog ?(in|on)\b/g, 'sign in'], [/\blog ?out\b/g, 'sign out'], [/\bsign ?up\b/g, 'create account'],
+    [/\bset ?up\b/g, 'setup'], [/\be ?mail\b/g, 'email'], [/\bjob ?posts?\b/g, 'job publish']];
+  function tokens(q) {
+    var n = ' ' + norm(q) + ' ';
+    PHRASES.forEach(function (p) { n = n.replace(p[0], p[1]); });
+    var all = n.trim().split(' ').filter(Boolean);
+    var kept = all.filter(function (w) { return STOP.indexOf(' ' + w + ' ') === -1; });
+    return kept.length ? kept : all;
+  }
+  function wordRe(alts) { return new RegExp('(^|[^a-z0-9])(' + alts.map(reEsc).join('|') + ')', 'i'); }
+
+  function search(q) {
+    var raw = tokens(q), fixed = raw.map(correct), changed = fixed.join(' ') !== raw.join(' ');
+    var toks = fixed.map(function (w) {
+      var alts = [stem(w)];
+      (SYN[w] || SYN[stem(w)] || []).forEach(function (a) { if (alts.indexOf(stem(a)) === -1) alts.push(stem(a)); });
+      return { main: wordRe([stem(w)]), syn: alts.length > 1 ? wordRe(alts.slice(1)) : null, alts: alts };
+    });
+    var phrase = norm(q), results = [];
+    function scoreAll(needAll) {
+      results = [];
+      entries.forEach(function (e) {
+        var score = 0, hits = 0;
+        toks.forEach(function (tk) {
+          // The word itself counts in full; a synonym adds a smaller amount on top.
+          var s = 0;
+          [[tk.main, 1], [tk.syn, 0.4]].forEach(function (pair) {
+            var re = pair[0], w = pair[1]; if (!re) return;
+            var v = 0, m;
+            if ((m = re.exec(e.t))) v = Math.max(v, m.index === 0 ? 14 : 10);
+            if (re.test(e.c)) v = Math.max(v, 3);
+            if (re.test(e.b)) v = Math.max(v, e.type === 'page' ? 0.6 : 5);
+            s += v * w;
+          });
+          if (s > 0) { hits++; score += s; }
+        });
+        if (!hits || (needAll && hits < toks.length)) return;
+        if (phrase.length > 3) {
+          if (e.t.indexOf(phrase) !== -1) score += 10;
+          else if (e.b.indexOf(phrase) !== -1) score += 4;
+        }
+        score += e.type === 'page' ? 2 : e.type === 'heading' ? 1.5 : 0;
+        results.push({ e: e, score: score * (hits / toks.length) });
+      });
+    }
+    scoreAll(true);
+    var loose = false;
+    if (!results.length && toks.length > 1) { scoreAll(false); loose = results.length > 0; }
+    results.sort(function (a, b) { return b.score - a.score; });
+    // One row per destination. A section or sub-heading borrows the snippet of its best matching paragraph.
+    var byHref = {}, out = [];
+    results.forEach(function (r) {
+      var hit = byHref[r.e.href];
+      if (!hit) { if (out.length < 10) { hit = byHref[r.e.href] = { e: r.e, snip: r.e.type === 'text' ? r.e : null }; out.push(hit); } }
+      else if (!hit.snip && r.e.type === 'text') hit.snip = r.e;
+    });
+    var hl = toks.length ? new RegExp('(^|[^a-z0-9])((?:' + toks.reduce(function (a, t) { return a.concat(t.alts); }, []).map(reEsc).join('|') + ')[a-z0-9]*)', 'gi') : null;
+    return { list: out, fixed: changed ? fixed.join(' ') : '', loose: loose, hl: hl, toks: toks };
+  }
+
+  function mark(text, re) {
+    if (!re) return esc(text);
+    var out = '', last = 0, m; re.lastIndex = 0;
+    while ((m = re.exec(text))) {
+      var s = m.index + m[1].length;
+      out += esc(text.slice(last, s)) + '<mark>' + esc(m[2]) + '</mark>';
+      last = s + m[2].length;
+      if (!m[0].length) re.lastIndex++;
+    }
+    return out + esc(text.slice(last));
+  }
+  function snippet(body, toks) {
+    var low = body.toLowerCase(), at = -1;
+    toks.some(function (t) { return t.alts.some(function (a) { var m = wordRe([a]).exec(low); if (m) { at = m.index + m[1].length; return true; } return false; }); });
+    if (at < 0) at = 0;
+    var start = Math.max(0, at - 50), end = Math.min(body.length, at + 130);
+    if (start > 0) { var sp = body.indexOf(' ', start); if (sp > -1 && sp < at) start = sp + 1; }
+    if (end < body.length) { var ep = body.lastIndexOf(' ', end); if (ep > at) end = ep; }
+    return (start > 0 ? '…' : '') + body.slice(start, end) + (end < body.length ? '…' : '');
+  }
+
+  var ICON = {
+    page: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+    heading: '<path d="M5 9h14M5 15h14M10 4 8 20M16 4l-2 16"/>',
+    recent: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    popular: '<path d="M5 12h14M13 6l6 6-6 6"/>'
+  };
+  var GO = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 10 4 15l5 5"/><path d="M20 4v7a4 4 0 0 1-4 4H4"/></svg>';
+  function icon(k) { return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICON[k] + '</svg>'; }
+
+  var POPULAR = [
+    ['What each action costs in credits', '#credits-plans'], ['Start a sourcing search', '#sourcing-start'],
+    ['Create a job', '#jobs-create'], ['Send an AI interview', '#jobs-interview'],
+    ['Reveal an email or phone number', '#sourcing-profile'], ['Connect Gmail or Outlook', '#integrations']
+  ];
+  function pageEntry(href) { for (var i = 0; i < entries.length; i++) if (entries[i].type === 'page' && entries[i].href === href) return entries[i]; return null; }
+  function recent() { try { return JSON.parse(store.get('kb-recent') || '[]').slice(0, 5); } catch (e) { return []; } }
+  function remember(q) {
+    q = q.trim(); if (q.length < 2) return;
+    var list = recent().filter(function (x) { return x.toLowerCase() !== q.toLowerCase(); });
+    list.unshift(q); store.set('kb-recent', JSON.stringify(list.slice(0, 5)));
+  }
+
+  var items = [], active = -1;
+  function row(i, kind, title, crumb, snip) {
+    return '<li class="hit" role="option" id="hit-' + i + '" data-i="' + i + '" aria-selected="false">' +
+      '<span class="hit-icon">' + icon(kind) + '</span><span>' +
+      '<div class="hit-title">' + title + '</div>' +
+      (crumb ? '<div class="hit-crumb">' + crumb + '</div>' : '') +
+      (snip ? '<div class="hit-snip">' + snip + '</div>' : '') +
+      '</span><span class="hit-go" aria-hidden="true">' + GO + '</span></li>';
+  }
+  function crumbHtml(parts) { return parts.map(esc).join('<span class="sep" aria-hidden="true">›</span>'); }
+
+  function render() {
+    var q = sIn.value, html = '';
+    items = []; active = -1; sNote.innerHTML = '';
+    if (norm(q).length < 2) {
+      var rec = recent();
+      if (rec.length) {
+        html += '<li class="grp" role="presentation">Recent searches</li>';
+        rec.forEach(function (r) { items.push({ query: r }); html += row(items.length - 1, 'recent', esc(r), '', ''); });
+      }
+      html += '<li class="grp" role="presentation">Popular</li>';
+      POPULAR.forEach(function (p) {
+        var e = pageEntry(p[1]); if (!e) return;
+        items.push({ e: e }); html += row(items.length - 1, 'popular', esc(p[0]), crumbHtml(e.crumb.concat(e.title)), '');
+      });
+    } else {
+      var r = search(q);
+      if (r.fixed) sNote.innerHTML = 'Showing results for <b>' + esc(r.fixed) + '</b>';
+      else if (r.loose) sNote.textContent = 'No exact match. These are the closest sections.';
+      r.list.forEach(function (h) {
+        // Land on the paragraph the snippet came from, not just the top of the section.
+        items.push({ e: h.snip || h.e });
+        var snip = h.snip ? mark(snippet(h.snip.body, r.toks), r.hl) : '';
+        html += row(items.length - 1, pageEntry(h.e.href) ? 'page' : 'heading', mark(h.e.title, r.hl), crumbHtml(h.e.crumb), snip);
+      });
+      if (!r.list.length) {
+        html = '<li class="spot-empty" role="presentation"><p>No results for <b>' + esc(q.trim()) + '</b>.</p>' +
+          '<p>Try a feature name, or one of these.</p><div class="chips">' +
+          ['credits', 'AI interview', 'campaign', 'upload candidates', 'career page'].map(function (c) {
+            return '<button type="button" class="chip" data-q="' + esc(c) + '">' + esc(c) + '</button>';
+          }).join('') + '</div></li>';
+      }
+    }
+    sList.innerHTML = html;
+    sIn.setAttribute('aria-activedescendant', '');
+    setActive(items.length ? 0 : -1, true);
+    ghost();
+  }
+  function setActive(i, noScroll) {
+    var old = document.getElementById('hit-' + active); if (old) old.setAttribute('aria-selected', 'false');
+    active = i;
+    var cur = document.getElementById('hit-' + i);
+    if (cur) {
+      cur.setAttribute('aria-selected', 'true'); sIn.setAttribute('aria-activedescendant', cur.id);
+      if (!noScroll) cur.scrollIntoView({ block: 'nearest' });
+    }
+  }
+
+  // Inline completion of the word being typed.
+  var completion = '';
+  function ghost() {
+    completion = '';
+    var v = sIn.value, m = /([a-z0-9]{2,})$/i.exec(v);
+    if (m && sIn.selectionStart === v.length) {
+      var part = m[1].toLowerCase(), best = '', bestF = 0;
+      vocabList.forEach(function (w) { if (w.length > part.length && w.indexOf(part) === 0 && vocab[w] > bestF) { best = w; bestF = vocab[w]; } });
+      if (best) completion = best.slice(part.length);
+    }
+    sGhost.innerHTML = completion ? '<span class="typed">' + esc(v) + '</span>' + esc(completion) + '<span class="spot-tab">Tab</span>' : '';
+    if (completion && sIn.scrollWidth > sIn.clientWidth) { completion = ''; sGhost.innerHTML = ''; }
+  }
+
+  function flash(el) {
+    el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+    setTimeout(function () { el.classList.remove('flash'); }, 1900);
+  }
+  function go(e) {
+    spot.close(); setNav(false);
+    var el = e.el;
+    if (history.replaceState) history.replaceState(null, '', location.pathname + e.href); else location.hash = e.href;
+    el.scrollIntoView({ block: e.type === 'text' ? 'center' : 'start' });
+    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+    el.focus({ preventScroll: true });
+    flash(e.type === 'page' ? el.querySelector('h3') : el);
+    markActive();
+  }
+  function choose(i) {
+    var it = items[i]; if (!it) return;
+    if (it.query != null) { sIn.value = it.query; render(); sIn.focus(); return; }
+    remember(sIn.value); sIn.value = ''; go(it.e);
+  }
+
+  function openSpot(prefill) {
+    if (spot.open) return;
+    setNav(false);
+    if (typeof prefill === 'string') sIn.value = prefill;
+    spot.showModal();
+    sIn.focus(); sIn.select();
+    render();
+  }
+  sBtn.addEventListener('click', function () { openSpot(); });
+  sIn.addEventListener('input', render);
+  sIn.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault(); if (!items.length) return;
+      var n = items.length, next = active + (e.key === 'ArrowDown' ? 1 : -1);
+      setActive((next + n) % n);
+    } else if (e.key === 'Enter') {
+      e.preventDefault(); if (active > -1) choose(active);
+    } else if ((e.key === 'Tab' && !e.shiftKey || e.key === 'ArrowRight') && completion && sIn.selectionStart === sIn.value.length) {
+      e.preventDefault(); sIn.value += completion + ' '; render();
+    } else if (e.key === 'Tab') {
+      e.preventDefault();
+    }
+  });
+  sIn.addEventListener('click', ghost);
+  sList.addEventListener('mousemove', function (e) {
+    var li = e.target.closest('.hit'); if (li && +li.dataset.i !== active) setActive(+li.dataset.i, true);
+  });
+  sList.addEventListener('click', function (e) {
+    var chip = e.target.closest('.chip');
+    if (chip) { sIn.value = chip.dataset.q; render(); sIn.focus(); return; }
+    var li = e.target.closest('.hit'); if (li) choose(+li.dataset.i);
+  });
+  spot.addEventListener('click', function (e) { if (e.target === spot) spot.close(); });
+  document.addEventListener('keydown', function (e) {
+    var typing = e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || e.target.isContentEditable;
+    if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === 'k') {
+      e.preventDefault(); if (spot.open) spot.close(); else openSpot();
+    } else if (e.key === '/' && !typing && !spot.open) {
+      e.preventDefault(); openSpot();
+    }
+  });
+  // Links like index.html?search=campaign open the search with that query.
+  var param = new URLSearchParams(location.search).get('search') || new URLSearchParams(location.search).get('q');
+  if (param) openSpot(param);
+  // Deep links to sub-headings created above.
+  if (location.hash.length > 1) { var deep = document.getElementById(location.hash.slice(1)); if (deep && deep.tagName === 'H4') deep.scrollIntoView(); }
+
+  // Screenshot zoom
+  var dlg = document.getElementById('zoom'), zImg = document.getElementById('zoomImg'), zCap = document.getElementById('zoomCap');
+  document.querySelectorAll('figure button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var img = b.querySelector('img'), cap = b.parentElement.querySelector('figcaption');
+      zImg.src = img.src; zImg.alt = img.alt; zCap.textContent = cap ? cap.textContent : '';
+      if (dlg.showModal) dlg.showModal(); else window.open(img.src, '_blank');
+    });
+  });
+  document.getElementById('zoomClose').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+})();
+</script>
+</body>
+</html>
